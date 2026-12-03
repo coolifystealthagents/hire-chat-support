@@ -83,3 +83,8 @@ body[data-edition] .art-photo figcaption svg{width:16px;height:16px;vertical-ali
 
 body[data-edition]{--secondary:var(--wash)!important;--accent:var(--edge)!important}
 body[data-edition] main .service-row {border:1px solid #c2d4ca;background:#fffdf8;padding:clamp(18px,2.7vw,38px);border-radius:30px 30px 30px 5px;margin-block:16px}body[data-edition] main .service-row-image {border-radius:18px;overflow:hidden}body[data-edition] main .service-comparison-key {border-left:4px solid #438c78}body[data-edition] main .buyer-fit, body[data-edition] main .onboarding {background-color:#f0f5ed}body[data-edition] main .section-heading h2 {font-family:Georgia,serif}
+body[data-edition="hirechatsupport"] .art-copy .hero-actions a:first-child {
+  background: #075750;
+  color: #fff;
+  border-color: #075750;
+}
