@@ -1,3 +1,10 @@
+@font-face {
+  font-family: "DM Sans";
+  src: url("/fonts/dm-sans/latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
 body[data-edition="hirechatsupport"] {
   --brand: #075750;
   --paper: #fff7ed;
@@ -6,7 +13,7 @@ body[data-edition="hirechatsupport"] {
   --foot: #103f39;
   --edge: #ffae94;
   --corner: 20px;
-  --headline: Georgia, serif;
+  --headline: "DM Sans", Arial, sans-serif;
 }
 body[data-edition] {
   --primary: var(--brand) !important;
@@ -87,4 +94,24 @@ body[data-edition="hirechatsupport"] .art-copy .hero-actions a:first-child {
   background: #075750;
   color: #fff;
   border-color: #075750;
+}
+
+/* Use the editorial typeface throughout shared navigation and page content. */
+body[data-edition] {
+  --display: var(--headline) !important;
+  --body: var(--headline) !important;
+  font-family: var(--headline);
+}
+body[data-edition] :is(h1,h2,h3,h4,h5,h6,p,a,li,dt,dd,blockquote,figcaption,
+  label,input,button,select,textarea,summary,small,th,td,strong,em,nav span,
+  header span,footer span,.eyebrow,.kicker) {
+  font-family: var(--headline) !important;
+}
+body[data-edition] main[data-work-design] > .art-hero h1 {
+  font-weight: 600;
+  letter-spacing: -.041em;
+}
+body[data-edition] main[data-work-design] .art-copy h1 em {
+  font-style: normal;
+  font-weight: inherit;
 }
