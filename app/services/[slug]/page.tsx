@@ -28,7 +28,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   const workflowIcons = serviceWorkflowIcons[service.slug as ServiceWorkflowSlug];
   if (!workflowIcons || workflowIcons.length !== service.workflow.length) throw new Error(`Workflow icon count mismatch for ${service.slug}`);
   const related = service.related.map((item) => serviceBySlug(item)).filter(Boolean);
-  return <main className={`service-detail${isEscalationCoordination ? ' service-detail--escalation' : ''}`}>
+  return <main data-service-guide="" className={`service-detail${isEscalationCoordination ? ' service-detail--escalation' : ''}`}>
     {isEscalationCoordination && <nav className="service-breadcrumb" aria-label="Breadcrumb"><Link href="/services">Services</Link><span aria-hidden="true">/</span><span aria-current="page">{service.name}</span></nav>}
     <header className={`page-hero service-hero${isEscalationCoordination ? ' service-hero--escalation' : ''}`}><div className="service-hero-copy"><p className="eyebrow">Specialist chat support role</p><h1>{service.name}</h1><p>{service.short}</p><Link id={`cta-services-${service.slug}-bookcall`} className="button primary" href="/contact-us">Discuss this role in a free call</Link></div><figure className="page-hero-media service-detail-photo motion-image"><Image src={service.image} alt={service.imageAlt} fill priority style={{ objectPosition: service.imagePosition }} sizes={isEscalationCoordination ? '(max-width: 700px) 90vw, (max-width: 1100px) 95vw, 48vw' : '(max-width: 1100px) 90vw, 43vw'} /></figure></header>
       <ServiceExample slug={slug} />

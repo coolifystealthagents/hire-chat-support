@@ -45,7 +45,12 @@ export default function ServicesPage() {
     </header>
     <ServiceCatalog directory notes={Object.fromEntries(site.services.map(s => [s.slug, [s.problem, ...s.tasks.slice(0, 3)].join(" · ")]))} />
 
-    <section className="service-decisions"><div><p className="eyebrow">A practical selection lens</p><h2>Choose by the work product, not by a broad title.</h2></div><div><h3>Choose live coverage when response continuity is the gap.</h3><p>Live chat and multichannel support keep approved conversations moving while preserving customer context.</p><h3>Choose operations support when the handoff is the gap.</h3><p>Triage and escalation coordination create reliable routing, ownership, and evidence for the people who make decisions.</p><h3>Choose knowledge or quality support when consistency is the gap.</h3><p>Knowledge maintenance and review preparation help managers improve the sources and controls behind frontline work.</p></div></section>
+    <section className="service-decisions">
+      <div><h2>Where do customers get stuck?</h2></div>
+      <div><h3>Customers wait too long for a reply.</h3><p>Live chat support handles incoming conversations. If several agents share the inbox, helpdesk triage can sort urgent tickets and assign each one to a person.</p>
+      <h3>Customers have to explain the same problem twice.</h3><p>Multichannel support carries the conversation from chat to email or social. For an unresolved refund or account issue, escalation support collects the history for the person who can decide.</p>
+      <h3>Customers get different answers from different agents.</h3><p>Knowledge-base support updates the instructions agents use. Quality review checks a sample of replies against those instructions and identifies where coaching would help.</p></div>
+    </section>
     <section className="closing"><p className="eyebrow">Shape a controlled first workflow</p><h2>Bring one queue and leave with a clearer role brief.</h2><p>We will discuss inputs, permissions, output standards, review ownership, and the exceptions that must remain with your team.</p><Link className="button primary" href="/contact-us">Book a free consultation</Link></section>
   </main>;
 }
