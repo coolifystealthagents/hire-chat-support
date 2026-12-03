@@ -4,6 +4,7 @@ import { Header, Footer } from '@/components/SiteChrome';
 import { MotionEnhancements } from '@/components/MotionEnhancements';
 import { site } from '@/lib/site';
 import './globals.css';
+import './work-sample.css';
 
 import "./site-chrome-fixes.css";
 

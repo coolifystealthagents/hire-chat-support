@@ -1,3 +1,5 @@
+
+import { WorkSample } from '@/components/WorkSample';
 import Image from 'next/image';
 import Link from 'next/link';
 import { site } from '@/lib/site';
@@ -7,11 +9,12 @@ import { ArrowIcon, CheckIcon } from './Icons';
 const CTA = ({ id, children }: { id: string; children: React.ReactNode }) => <Link id={id} className="button primary" href="/contact-us">{children} <ArrowIcon /></Link>;
 
 export function HomePage() {
-  return <main className="home design-conversation">
+  return <main data-work-design="hirechatsupport" className="home design-conversation">
     <section className="hero ceramic-hero">
       <div className="hero-copy"><p className="eyebrow">{site.eyebrow}</p><h1>{site.hero} <em>{site.heroAccent}</em></h1><p className="hero-body">{site.heroBody}</p><div className="hero-actions"><CTA id="cta-home-hero-bookcall">Book a free consultation</CTA><Link className="quiet-link" href="/services">Explore support roles</Link></div><div className="principles">{site.principles.map((item) => <div key={item}><CheckIcon /><span>{item}</span></div>)}</div></div>
       <figure className="context-studio motion-image"><Image src={site.heroImage} alt={site.heroAlt} fill priority sizes="(max-width: 700px) 90vw, (max-width: 1050px) 92vw, 48vw" /></figure>
     </section>
+    <WorkSample />
     <section className="section intro"><p className="eyebrow">A context first operating model</p><div className="intro-layout"><div className="motion-copy intro-copy"><h2>More coverage should not mean less care.</h2><p>Chat support works when the person responding can find the right source, understand what has already happened, and recognize the moment a decision belongs elsewhere. We shape roles around that chain of context.</p><p>The assistant keeps routine conversations, documentation, and handoffs moving. Your authorized team keeps account actions, policy exceptions, security decisions, and material promises.</p></div></div></section>
     <section className="section buyer-fit"><div className="section-heading"><p className="eyebrow">Who this works for</p><h2>A focused option for teams with repeatable conversations and named decision owners.</h2></div><div className="buyer-fit-layout"><div><h3>You may be ready when</h3><ul className="check-list"><li>Queues or shared inboxes repeatedly lose context between shifts.</li><li>Your team already has approved answers, but finding and applying them takes time.</li><li>Managers need cleaner intake and handoffs before they can make a decision.</li></ul></div><div><h3>Keep the work internal when</h3><ul><li>The request needs policy judgment, account authority, or a sensitive investigation.</li><li>The answer depends on undocumented knowledge held by one person.</li><li>You cannot yet name the system of record or the person who owns exceptions.</li></ul></div></div></section>
     <section className="section services"><div className="section-heading"><p className="eyebrow">Choose the pressure point</p><h2>Six ways to make conversation work easier to own.</h2></div><div className="service-grid">{site.services.map((service) => <Link className="service-card reveal" href={`/services/${service.slug}`} key={service.slug}><h3>{service.name}</h3><p>{service.short}</p><span className="text-link">Explore the role <ArrowIcon /></span></Link>)}</div></section>
