@@ -140,7 +140,10 @@ body[data-edition] .field-example h2 {font-size:clamp(1.55rem,2.8vw,2.7rem)}
 .queue-board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .queue-lane{background:#f3e0cf;padding:14px;border-radius:24px}
 .queue-lane:nth-child(2){background:#d9eae4}.queue-lane:nth-child(3){background:#e9e2d8}
-.queue-lane h4{margin:4px 8px 14px;color:#254336;font-size:1.05rem}
+.queue-lane h3{margin:4px 8px 14px;color:#254336;font-size:1.05rem}
+.queue-navigation{display:flex;flex-wrap:wrap;gap:.6rem 1.2rem;margin-block:0 1.25rem}
+.queue-navigation a{color:#254336;text-decoration:underline;text-underline-offset:.25em}
+.queue-lane[id]{scroll-margin-block-start:6rem}
 .queue .studio-entry{border-radius:17px 17px 17px 3px;margin-bottom:12px}.queue .studio-entry:last-child{margin-bottom:0}
 .queue .studio-entry img{aspect-ratio:2.4}
 

@@ -6,10 +6,10 @@ type Example = [string, string, string, string];
 
 const examples: Record<string, Example> = {
   "live-chat-support": [
-    "An order arrived short",
-    "The customer reports a missing item. The dispatch record shows two parcels.",
-    "Link the second tracking record and leave the promised follow-up in the chat.",
-    "Fulfillment confirms a replacement if the second parcel is lost."
+    "A shopper is about to leave checkout",
+    "Before placing an order, the shopper asks whether a bundle will arrive for an event. The chat specialist checks the current catalog and delivery policy, answers the product question, and explains the options available for that address.",
+    "Record the checkout blocker, the answer given, and any follow-up approved by the shopper. At shift change, the queue lead sees cases waiting on Stock or Fulfillment and what the shopper was told. Report resolved checkout questions separately from sales outcomes.",
+    "The retailer defines staffed hours, which shipping estimates agents can share, and who handles requests outside those hours. Fulfillment confirms delivery exceptions. The specialist avoids commitments that aren't supported by the order system."
   ],
   "helpdesk-triage": [
     "A ticket lands in two queues",
@@ -24,16 +24,16 @@ const examples: Record<string, Example> = {
     "The policy owner signs off before publication."
   ],
   "qa-review-support": [
-    "Two agents give different answers",
-    "A sample of refund conversations contains conflicting explanations.",
-    "Mark the exact replies against the agreed rubric and summarize the coaching point.",
-    "The support lead decides coaching or policy changes."
+    "Refund conversations surface conflicting explanations",
+    "A dashboard flags a cluster of reopenings after refund chats. The reviewer checks which queues and reporting windows are included, then reads a sample against the current refund policy and QA rubric.",
+    "Log the exact difference between the replies, the policy version, and the cases requiring review. If an approved tool suggests a trend, check it against the underlying conversations. The review queue keeps proposed coaching actions visible until a named owner resolves them.",
+    "The support lead confirms the interpretation and chooses the coaching or policy action. Any change to a live macro or scorecard needs the accountable owner's approval."
   ],
   "customer-escalation": [
-    "A refund exceeds the agent limit",
-    "A customer requests an exception after repeated failed deliveries.",
-    "Collect the order history, prior promises and requested resolution in one case.",
-    "An authorized manager decides the exception."
+    "A repeated delivery issue crosses channels after hours",
+    "A customer asks for a refund exception in chat after emailing about two failed deliveries. The agent links both threads, confirms the order and prior promises, and records the customer's requested outcome.",
+    "Create one Tier-2 handoff with severity, evidence, the next owner, and when the customer expects an update. If the issue lands after the designated team's coverage window, use the agreed escalation and callback rules. Track the case until the owner records the decision and the customer is updated.",
+    "The authorized manager decides the policy exception. The escalation owner coordinates the follow-up and keeps the customer informed using the approved language."
   ],
   "multichannel-support": [
     "One customer uses three channels",
@@ -57,7 +57,7 @@ export function ServiceExample({ slug }: { slug: string }) {
 function Entry({ service, directory, note }: { service: Service; directory: boolean; note?: string }) {
   return (
     <Link className="studio-entry" href={`/services/${service.slug}`}>
-      <img loading="lazy" decoding="async" src={`/editorial/services-index/${service.slug}.webp`} width="640" height="360" alt="" />
+      <img loading="lazy" decoding="async" src={directory ? service.image : `/editorial/services-index/${service.slug}.webp`} width="640" height="360" alt="" />
       <div className="studio-copy"><h3>{service.name}</h3><p>{service.short}</p>
         {directory && <p className="studio-output"><b>Example assignment</b>{examples[service.slug][0]}</p>}
         {note && <p>{note}</p>}
@@ -73,7 +73,10 @@ export function ServiceCatalog({ directory = false, notes }: { directory?: boole
   return (
     <section className="studio-catalog queue" id="service-directory" aria-label="Service catalog">
       <header><h2>Find support for the next conversation</h2><p>Start with the point where customers wait, repeat themselves or lose an answer.</p></header>
-      <div className="queue-board">{groups.map((group, i) => <div className="queue-lane" key={group}><h4>{group}</h4>{site.services.slice(i * 2, i * 2 + 2).map(entry)}</div>)}</div>
+      {directory && <nav className="queue-navigation" aria-label="Support categories">
+        {groups.map((group, i) => <a key={group} href={`#support-lane-${i + 1}`}>{group}</a>)}
+      </nav>}
+      <div className="queue-board">{groups.map((group, i) => <div className="queue-lane" key={group} id={directory ? `support-lane-${i + 1}` : undefined}><h3>{group}</h3>{site.services.slice(i * 2, i * 2 + 2).map(entry)}</div>)}</div>
     </section>
   );
 }
