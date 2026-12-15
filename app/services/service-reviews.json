@@ -1,0 +1,38 @@
+{
+  "customer-escalation": {
+    "title": "Confirm that the receiving team accepted the case",
+    "body": "Trace an escalated conversation from the first request to the last approved customer message. Check that the receiving queue got the transcript reference, reason, and decision needed. Leave ownership open when no one has accepted the case and record when the next check is due.",
+    "question": "When should a chat escalation be marked complete?",
+    "answer": "Complete the routing once the designated team acknowledges ownership. Keep any customer promise or unresolved decision visible until the case owner responds."
+  },
+  "helpdesk-triage": {
+    "title": "Check first routing against the customer’s actual request",
+    "body": "Review one ticket whose initial category differs from the issue described in its messages. Compare the company’s current routing rules and validated context. Put the reason for routing, the sources checked, and the next owner in the ticket before handing it off.",
+    "question": "How should a ticket with missing information be routed?",
+    "answer": "Document what is missing and the approved steps already taken. Give the receiving team the ticket reference and any question it needs resolved."
+  },
+  "knowledge-base-support": {
+    "title": "Follow one article from drafted correction to published answer",
+    "body": "Review a support article whose wording differs from the source approved by the policy owner. Check the current published version and examples that rely on it. Keep the correction pending until review, then verify the updated answer is accessible from the helpdesk workflow.",
+    "question": "What should an article update record include?",
+    "answer": "Show the approved source, the new version, and the person who can authorize publication. Record the date it was checked in the support workflow."
+  },
+  "live-chat-support": {
+    "title": "Leave a clear next action when a session ends unexpectedly",
+    "body": "Review a chat that ended while an agent was waiting for an approved source. Keep the transcript reference, last customer-facing message, and check still in progress. Confirm the permitted follow-up channel before handing it to the next shift.",
+    "question": "What should a resumed chat preserve?",
+    "answer": "Preserve the verified context, what the customer was told, and the next action owner. Mark questions still awaiting approval."
+  },
+  "multichannel-support": {
+    "title": "Connect the conversation when a customer changes channels",
+    "body": "Review an inquiry that starts in chat and continues by email. Confirm the approved matching details before linking the records. Preserve both message references and note which channel will carry the next approved reply.",
+    "question": "How do we avoid sending two answers to the same request?",
+    "answer": "Assign one owner after linking the conversations under the approved rules. Record the last sent message and the channel chosen for the next update."
+  },
+  "qa-review-support": {
+    "title": "Check two reviewers applied the same standard",
+    "body": "Select an approved redacted conversation and have reviewers compare the rubric version and evidence behind a disputed rating. Record the agreed interpretation and keep the example with the review notes. Assign process or coaching changes to the designated manager.",
+    "question": "What makes a chat quality review reproducible?",
+    "answer": "Keep the rubric version, approved case reference, and examples supporting the ratings. Record who approves any change to how the standard is interpreted."
+  }
+}
