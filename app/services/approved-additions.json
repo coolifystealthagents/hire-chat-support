@@ -1,0 +1,831 @@
+{
+  "directoryTitle": "Chat workflows by customer need",
+  "categories": [
+    {
+      "id": "approved-1",
+      "label": "Commerce and billing"
+    },
+    {
+      "id": "approved-2",
+      "label": "Service coverage"
+    },
+    {
+      "id": "approved-3",
+      "label": "Agent enablement and oversight"
+    }
+  ],
+  "services": [
+    {
+      "slug": "ecommerce-customer-support-outsourcing",
+      "title": "Ecommerce Customer Support Chat",
+      "category": "Commerce and billing",
+      "image": "/approved-service-photos/ecommerce-customer-support-outsourcing.webp",
+      "alt": "Retail support team reviewing a customer case at a laptop",
+      "summary": "Run approved storefront chat with order context, policy guidance and follow-up for unresolved cases.",
+      "problem": "A conversation can start as a product question and become an order exception. Preserve the original request and what the agent is allowed to promise.",
+      "scope": [
+        "Ecommerce use cases handled",
+        "Peak and seasonal volume staffing",
+        "Response-time and CSAT improvement results"
+      ],
+      "inputs": [
+        "Product and order lookup permissions",
+        "Approved customer policies",
+        "Escalation rules and channel hours"
+      ],
+      "outputs": [
+        "Case record linked to order or product",
+        "Customer follow-up queue",
+        "Weekly exception notes"
+      ],
+      "workflow": [
+        {
+          "title": "Confirm inputs",
+          "body": "Confirm what the customer needs and validate the approved account information"
+        },
+        {
+          "title": "Run the approved work",
+          "body": "Use current policy and document what was shared"
+        },
+        {
+          "title": "Hand off for review",
+          "body": "Hand off policy exceptions with ownership and next action"
+        }
+      ],
+      "boundary": "Store owners decide policy exceptions, refunds and public claims.",
+      "handoff": "Hand off policy exceptions with ownership and next action",
+      "example": "A customer says a discount was offered earlier. Find the approved order record and send the claim to the authorized owner before making a promise.",
+      "faq": [
+        {
+          "question": "Can chat support connect to our store tools?",
+          "answer": "Yes within documented access and permitted actions. Order and account changes follow your authorization policy."
+        },
+        {
+          "question": "What should we provide to scope the work?",
+          "answer": "Bring a recent example and the product and order lookup permissions. These help us review the required access, the workflow and who approves exceptions before work starts."
+        }
+      ],
+      "cta": "Discuss ecommerce customer support chat",
+      "closeTitle": "Ecommerce Customer Support Chat",
+      "closeBody": "Bring a current request, the product and order lookup permissions, and the name of the person who can approve exceptions.",
+      "related": {
+        "href": "/services/multichannel-support",
+        "label": "Related: Multichannel support"
+      }
+    },
+    {
+      "slug": "ecommerce-returns-and-refund-support",
+      "title": "Returns and Refund Dispute Support",
+      "category": "Commerce and billing",
+      "image": "/approved-service-photos/ecommerce-returns-and-refund-support.webp",
+      "alt": "Support colleagues reviewing documents together",
+      "summary": "Document disputed returns, track warehouse evidence and prepare a billing handoff for authorized decisions.",
+      "problem": "Carrier scans, warehouse receipts and refunds can describe different events. One case should show which evidence is still missing.",
+      "scope": [
+        "Returns handling",
+        "Refund dispute resolution",
+        "Technical help for buyers"
+      ],
+      "inputs": [
+        "Return policy and authorization rules",
+        "Order, carrier and receipt records",
+        "Warehouse and billing contacts"
+      ],
+      "outputs": [
+        "Return timeline and evidence file",
+        "Unmatched receipt or refund queue",
+        "Decision handoff and outcome record"
+      ],
+      "workflow": [
+        {
+          "title": "Confirm inputs",
+          "body": "Match the return with the item and order"
+        },
+        {
+          "title": "Run the approved work",
+          "body": "Distinguish carrier delivery, inspection, and actual refund posting"
+        },
+        {
+          "title": "Hand off for review",
+          "body": "Give the owner the unresolved fact and the next decision required"
+        }
+      ],
+      "boundary": "Refunds, credits and restock decisions need authorized approval.",
+      "handoff": "Give the owner the unresolved fact and the next decision required",
+      "example": "A carrier shows delivery but the warehouse has not received one item. Record both statuses and send the mismatch to the warehouse before promising a refund.",
+      "faq": [
+        {
+          "question": "Can the chat agent issue a refund?",
+          "answer": "Only under narrowly scoped documented authorization. Disputes and policy exceptions go to the designated owner."
+        },
+        {
+          "question": "What should we provide to scope the work?",
+          "answer": "Bring a recent example and the return policy and authorization rules. These help us review the required access, the workflow and who approves exceptions before work starts."
+        }
+      ],
+      "cta": "Discuss returns and refund dispute support",
+      "closeTitle": "Returns and Refund Dispute Support",
+      "closeBody": "Bring a current request, the return policy and authorization rules, and the name of the person who can approve exceptions.",
+      "related": {
+        "href": "/services/multichannel-support",
+        "label": "Related: Multichannel support"
+      }
+    },
+    {
+      "slug": "pre-sales-chat-support",
+      "title": "Pre-Sales and Checkout Chat",
+      "category": "Commerce and billing",
+      "image": "/approved-service-photos/pre-sales-chat-support.webp",
+      "alt": "Headset-wearing support specialist responding at a computer",
+      "summary": "Help customers navigate approved product information and checkout steps before making a purchase.",
+      "problem": "A shopper may be asking about eligibility, inventory or delivery rather than how to use the cart. Clarify the barrier and show only current information.",
+      "scope": [
+        "Pricing and product-fit chat handling",
+        "Demo and purchase-stage qualification",
+        "CRM sales handoff with chat context"
+      ],
+      "inputs": [
+        "Current product guidance and availability",
+        "Approved discount and checkout rules",
+        "Escalation and billing contacts"
+      ],
+      "outputs": [
+        "Pre-sales question and response log",
+        "Checkout issue tracker",
+        "Handoff for eligibility or payment problems"
+      ],
+      "workflow": [
+        {
+          "title": "Confirm inputs",
+          "body": "Clarify the shopper's goal and verify the policy"
+        },
+        {
+          "title": "Run the approved work",
+          "body": "Guide the customer through approved choices without collecting payment credentials in chat"
+        },
+        {
+          "title": "Hand off for review",
+          "body": "Route blocked payments and unclear promises to the appropriate owner"
+        }
+      ],
+      "boundary": "The retailer approves promotions and terms. Agents use permitted purchase and payment channels only.",
+      "handoff": "Route blocked payments and unclear promises to the appropriate owner",
+      "example": "A customer’s promotion applies to one item but not its bundle. Explain the confirmed eligibility and route any request for an exception.",
+      "faq": [
+        {
+          "question": "Can agents collect card numbers by chat?",
+          "answer": "No. Agents direct customers to the authorized checkout or payment support channel."
+        },
+        {
+          "question": "What should we provide to scope the work?",
+          "answer": "Bring a recent example and the current product guidance and availability. These help us review the required access, the workflow and who approves exceptions before work starts."
+        }
+      ],
+      "cta": "Discuss pre-sales and checkout chat",
+      "closeTitle": "Pre-Sales and Checkout Chat",
+      "closeBody": "Bring a current request, the current product guidance and availability, and the name of the person who can approve exceptions.",
+      "related": {
+        "href": "/services/multichannel-support",
+        "label": "Related: Multichannel support"
+      }
+    },
+    {
+      "slug": "multilingual-chat-support",
+      "title": "Multilingual Live Chat Coverage",
+      "category": "Service coverage",
+      "image": "/approved-service-photos/multilingual-chat-support.webp",
+      "alt": "Live chat professional at a workstation in an office",
+      "summary": "Coordinate approved chat coverage by language, channel and time window with a route for sensitive translations.",
+      "problem": "Switching languages between replies can lose policy context, account details or stated urgency.",
+      "scope": [
+        "Approved markets and language scope",
+        "Timezone-aligned scheduling",
+        "Language-specific QA and escalation controls"
+      ],
+      "inputs": [
+        "Approved languages and coverage windows",
+        "Glossaries and response permissions",
+        "Language and risk reviewers"
+      ],
+      "outputs": [
+        "Coverage matrix and queue rules",
+        "Conversation handoff record",
+        "Language and policy exceptions"
+      ],
+      "workflow": [
+        {
+          "title": "Confirm inputs",
+          "body": "Record the customer's language needs and confirm appropriate coverage"
+        },
+        {
+          "title": "Run the approved work",
+          "body": "Use verified phrasing and preserve the underlying case context when transferring"
+        },
+        {
+          "title": "Hand off for review",
+          "body": "Route uncertain terminology or sensitive cases to a qualified reviewer"
+        }
+      ],
+      "boundary": "Language coverage and staffing are confirmed during scoping. Specialist or legal wording requires authorized review.",
+      "handoff": "Route uncertain terminology or sensitive cases to a qualified reviewer",
+      "example": "A customer describes a refund request in a language the first agent does not cover. Preserve the case, route to verified coverage and avoid making a policy promise before translation.",
+      "faq": [
+        {
+          "question": "Can we request coverage at set hours?",
+          "answer": "Yes. The engagement defines channel, hours, languages, transfer rules and a fallback for gaps."
+        },
+        {
+          "question": "What should we provide to scope the work?",
+          "answer": "Bring a recent example and the approved languages and coverage windows. These help us review the required access, the workflow and who approves exceptions before work starts."
+        }
+      ],
+      "cta": "Discuss multilingual live chat coverage",
+      "closeTitle": "Multilingual Live Chat Coverage",
+      "closeBody": "Bring a current request, the approved languages and coverage windows, and the name of the person who can approve exceptions.",
+      "related": {
+        "href": "/services/live-chat-support",
+        "label": "Related: Live chat support"
+      }
+    },
+    {
+      "slug": "ai-assisted-live-chat-support",
+      "title": "Human-Governed AI Chat Operations",
+      "category": "Agent enablement and oversight",
+      "image": "/approved-service-photos/ai-assisted-live-chat-support.webp",
+      "alt": "Two chat specialists reviewing work at a shared screen",
+      "summary": "Stage approved response suggestions and review human escalation and approval requirements in customer chat.",
+      "problem": "An automated suggestion can borrow incorrect context from a previous case or imply authority the agent does not have. Keep review and override controls visible.",
+      "scope": [
+        "Tier 0 query handling and self-service automation",
+        "Agent-assist prompts and response suggestions",
+        "AI-assisted QA, sentiment, and escalation-risk detection"
+      ],
+      "inputs": [
+        "Approved automation and routing scope",
+        "Knowledge sources and disallowed categories",
+        "Owner for escalation and change approval"
+      ],
+      "outputs": [
+        "Queue and message policy map",
+        "Approved suggestion and human review log",
+        "Error and escalation reporting"
+      ],
+      "workflow": [
+        {
+          "title": "Confirm inputs",
+          "body": "Define which requests can receive suggestions and which must go directly to a person"
+        },
+        {
+          "title": "Run the approved work",
+          "body": "Test approved templates and source content on reviewed examples"
+        },
+        {
+          "title": "Hand off for review",
+          "body": "Track overrides and route configuration or policy changes to the owner"
+        }
+      ],
+      "boundary": "System owners approve automation and customer permissions. Human agents review sensitive or exception responses.",
+      "handoff": "Track overrides and route configuration or policy changes to the owner",
+      "example": "An AI suggestion offers a refund outside policy. The agent rejects the draft, records the mismatch and sends it for content review.",
+      "faq": [
+        {
+          "question": "Can automated replies handle every case?",
+          "answer": "The scope defines approved cases, human review and escalation. Unexpected cases move to a person under your rules."
+        },
+        {
+          "question": "What should we provide to scope the work?",
+          "answer": "Bring a recent example and the approved automation and routing scope. These help us review the required access, the workflow and who approves exceptions before work starts."
+        }
+      ],
+      "cta": "Discuss human-governed ai chat operations",
+      "closeTitle": "Human-Governed AI Chat Operations",
+      "closeBody": "Bring a current request, the approved automation and routing scope, and the name of the person who can approve exceptions.",
+      "related": {
+        "href": "/services/qa-review-support",
+        "label": "Related: Qa review support"
+      }
+    },
+    {
+      "slug": "chat-support-compliance-auditing",
+      "title": "Chat Quality and Compliance Reviews",
+      "category": "Agent enablement and oversight",
+      "image": "/approved-service-photos/chat-support-compliance-auditing.webp",
+      "alt": "Customer operations teammates comparing a transcript and notes",
+      "summary": "Review sampled chat records against your policies and document evidence and exception handoffs.",
+      "problem": "A quality check should show the exact interaction and policy rule behind a finding. A score alone is hard to review or coach from.",
+      "scope": [
+        "Audit Scope and Standards Mapping: which chat interactions are sampled, and which industry rules and internal policies they are scored against",
+        "Scorecard and Review Cadence: criteria, sampling method, reviewer calibration, and how often audits run",
+        "Findings, Corrective Actions and Re-Audit: how issues are reported, coached, and verified as resolved"
+      ],
+      "inputs": [
+        "Current policy versions and rubric",
+        "Permitted transcript sample and redaction rules",
+        "Support and compliance reviewers"
+      ],
+      "outputs": [
+        "Sample and evidence register",
+        "Findings tied to policy versions",
+        "Escalations and follow-up owners"
+      ],
+      "workflow": [
+        {
+          "title": "Confirm inputs",
+          "body": "Calibrate the rubric on a sample with the client reviewer"
+        },
+        {
+          "title": "Run the approved work",
+          "body": "Check interactions against the current rule and retain authorized evidence"
+        },
+        {
+          "title": "Hand off for review",
+          "body": "Package findings, uncertainty and next owners for review"
+        }
+      ],
+      "boundary": "The client’s specialists interpret obligations and approve remediation. The work does not substitute for legal or regulatory certification.",
+      "handoff": "Package findings, uncertainty and next owners for review",
+      "example": "Two agents used different identity-check steps because a saved response was outdated. Link both cases and ask the owner to verify the approved wording.",
+      "faq": [
+        {
+          "question": "Can you certify regulatory compliance?",
+          "answer": "No. The team documents observations and evidence. Your authorized specialists make compliance determinations."
+        },
+        {
+          "question": "What should we provide to scope the work?",
+          "answer": "Bring a recent example and the current policy versions and rubric. These help us review the required access, the workflow and who approves exceptions before work starts."
+        }
+      ],
+      "cta": "Discuss chat quality and compliance reviews",
+      "closeTitle": "Chat Quality and Compliance Reviews",
+      "closeBody": "Bring a current request, the current policy versions and rubric, and the name of the person who can approve exceptions.",
+      "related": {
+        "href": "/services/qa-review-support",
+        "label": "Related: Qa review support"
+      }
+    },
+    {
+      "slug": "live-chat-customer-feedback-insights",
+      "title": "Chat Feedback and Insights",
+      "category": "Agent enablement and oversight",
+      "image": "/approved-service-photos/live-chat-customer-feedback-insights.webp",
+      "alt": "Support reviewer checking written material at a desk",
+      "summary": "Collect authorized feedback, tag themes and connect findings to conversations your team can review.",
+      "problem": "A frequent topic and a severe isolated issue should not carry the same escalation logic. Record source channels, sample sizes and severity rules separately.",
+      "scope": [
+        "Feedback capture process",
+        "Insight reporting cadence",
+        "Product and service improvement recommendations"
+      ],
+      "inputs": [
+        "Feedback questions or tagging taxonomy",
+        "Approved data and contact scope",
+        "Product and support reviewers"
+      ],
+      "outputs": [
+        "Feedback and response file",
+        "Theme and sample report",
+        "Follow-up and escalation list"
+      ],
+      "workflow": [
+        {
+          "title": "Confirm inputs",
+          "body": "Confirm survey timing, sample and theme definitions"
+        },
+        {
+          "title": "Run the approved work",
+          "body": "Tag consistently and separate direct customer wording from interpretation"
+        },
+        {
+          "title": "Hand off for review",
+          "body": "Report frequencies and unresolved high-priority issues to named owners"
+        }
+      ],
+      "boundary": "The client approves surveys and any outreach or remedial action.",
+      "handoff": "Report frequencies and unresolved high-priority issues to named owners",
+      "example": "A small number of complaints concern account access while many mention a minor display issue. Send the access risk to the owner and report counts separately.",
+      "faq": [
+        {
+          "question": "Can the support team follow up on feedback?",
+          "answer": "Only within approved contact rules. Opportunities needing a remedy or commitment go to the owner."
+        },
+        {
+          "question": "What should we provide to scope the work?",
+          "answer": "Bring a recent example and the feedback questions or tagging taxonomy. These help us review the required access, the workflow and who approves exceptions before work starts."
+        }
+      ],
+      "cta": "Discuss chat feedback and insights",
+      "closeTitle": "Chat Feedback and Insights",
+      "closeBody": "Bring a current request, the feedback questions or tagging taxonomy, and the name of the person who can approve exceptions.",
+      "related": {
+        "href": "/services/qa-review-support",
+        "label": "Related: Qa review support"
+      }
+    },
+    {
+      "slug": "outsourced-billing-inquiry-chat-support-services",
+      "title": "Billing Inquiry Chat Support",
+      "category": "Commerce and billing",
+      "image": "/approved-service-photos/outsourced-billing-inquiry-chat-support-services.webp",
+      "alt": "Support colleague reviewing paperwork at a workstation",
+      "summary": "Handle routine invoice and payment questions in chat and route disputed charges with a traceable record.",
+      "problem": "A payment receipt can show authorization before posting or a credit can appear on a later statement. Distinguish those events in the conversation log.",
+      "scope": [
+        "Billing Inquiry Handling Process",
+        "Refund and Invoice Response Samples",
+        "Billing Chat Resolution Log"
+      ],
+      "inputs": [
+        "Billing lookup permissions and verification rules",
+        "Invoice and refund policy",
+        "Accounts and dispute contacts"
+      ],
+      "outputs": [
+        "Billing inquiry record linked to source",
+        "Open dispute or refund queue",
+        "Customer and finance handoff"
+      ],
+      "workflow": [
+        {
+          "title": "Confirm inputs",
+          "body": "Confirm the customer and reference using approved procedures"
+        },
+        {
+          "title": "Run the approved work",
+          "body": "Check the authorized invoice or payment evidence before giving guidance"
+        },
+        {
+          "title": "Hand off for review",
+          "body": "Send disputes to finance with the agency record and promised next response"
+        }
+      ],
+      "boundary": "Finance decides adjustments, refunds and collections policy. Chat staff follow approved scripts and access limits.",
+      "handoff": "Send disputes to finance with the agency record and promised next response",
+      "example": "A customer reports a duplicate charge. Compare visible transaction references without exposing sensitive payment data and send the evidence to billing.",
+      "faq": [
+        {
+          "question": "Can an agent change an invoice?",
+          "answer": "Only explicitly delegated routine actions are in scope. Adjustments and disputes need the responsible finance owner."
+        },
+        {
+          "question": "What should we provide to scope the work?",
+          "answer": "Bring a recent example and the billing lookup permissions and verification rules. These help us review the required access, the workflow and who approves exceptions before work starts."
+        }
+      ],
+      "cta": "Discuss billing inquiry chat support",
+      "closeTitle": "Billing Inquiry Chat Support",
+      "closeBody": "Bring a current request, the billing lookup permissions and verification rules, and the name of the person who can approve exceptions.",
+      "related": {
+        "href": "/services/multichannel-support",
+        "label": "Related: Multichannel support"
+      }
+    },
+    {
+      "slug": "outsourced-order-processing-chat-support",
+      "title": "Order Processing Chat Support",
+      "category": "Commerce and billing",
+      "image": "/approved-service-photos/outsourced-order-processing-chat-support.webp",
+      "alt": "Agent handling an online order query at a computer",
+      "summary": "Track chat requests that affect an order and send the correct details to fulfillment or billing.",
+      "problem": "A change to an order can affect packing, stock, taxes or the final invoice. Confirm current status before treating a customer request as executed.",
+      "scope": [
+        "Order Change and Cancellation Handling via Chat",
+        "Tracking Updates and Delivery Status Resolution",
+        "Order Confirmation and Handoff Documentation"
+      ],
+      "inputs": [
+        "Order lookup and verified change rules",
+        "Fulfillment status and SKU record",
+        "Customer and operations approvals"
+      ],
+      "outputs": [
+        "Linked order request and status",
+        "Pending fulfillment or billing queue",
+        "Confirmed outcome record"
+      ],
+      "workflow": [
+        {
+          "title": "Confirm inputs",
+          "body": "Match the conversation to the right order and item"
+        },
+        {
+          "title": "Run the approved work",
+          "body": "Record what can be changed under policy and confirm the current order stage"
+        },
+        {
+          "title": "Hand off for review",
+          "body": "Send exceptions to the appropriate owner and update the customer with the confirmed next step"
+        }
+      ],
+      "boundary": "Fulfillment, billing and inventory owners approve operational or financial changes outside the agreed routine.",
+      "handoff": "Send exceptions to the appropriate owner and update the customer with the confirmed next step",
+      "example": "An order is marked packed before the customer asks to change delivery address. Route the request to fulfillment and avoid confirming a change until they accept it.",
+      "faq": [
+        {
+          "question": "Can chat support update order details?",
+          "answer": "Only within authorized fields, identity checks and order stages. Exceptions go to the responsible team."
+        },
+        {
+          "question": "What should we provide to scope the work?",
+          "answer": "Bring a recent example and the order lookup and verified change rules. These help us review the required access, the workflow and who approves exceptions before work starts."
+        }
+      ],
+      "cta": "Discuss order processing chat support",
+      "closeTitle": "Order Processing Chat Support",
+      "closeBody": "Bring a current request, the order lookup and verified change rules, and the name of the person who can approve exceptions.",
+      "related": {
+        "href": "/services/multichannel-support",
+        "label": "Related: Multichannel support"
+      }
+    },
+    {
+      "slug": "outsourced-chat-support-onboarding-services",
+      "title": "Chat Agent Onboarding Coordination",
+      "category": "Agent enablement and oversight",
+      "image": "/approved-service-photos/outsourced-chat-support-onboarding-services.webp",
+      "alt": "Support colleagues reviewing training materials at a desk",
+      "summary": "Maintain an agent ramp plan with training tasks, sandbox practice and approved readiness checkpoints.",
+      "problem": "An assistant may complete training but still lack the supervised practice and verified access needed for a live queue.",
+      "scope": [
+        "Onboarding Checklist and Access Setup",
+        "30-Day Ramp Plan with Milestones",
+        "Completion Tracking and Sign-Off"
+      ],
+      "inputs": [
+        "Role standards and approved onboarding materials",
+        "Sandbox access and mentors",
+        "Readiness and access owners"
+      ],
+      "outputs": [
+        "Onboarding calendar and task checklist",
+        "Practice and coaching record",
+        "Live-access readiness handoff"
+      ],
+      "workflow": [
+        {
+          "title": "Confirm inputs",
+          "body": "Confirm responsibilities, acceptable practice cases and approval gates"
+        },
+        {
+          "title": "Run the approved work",
+          "body": "Schedule guided practice and retain review notes"
+        },
+        {
+          "title": "Hand off for review",
+          "body": "Give the support lead the completed and unresolved readiness checks"
+        }
+      ],
+      "boundary": "Support managers approve the agent’s live access, responsibility and performance decisions.",
+      "handoff": "Give the support lead the completed and unresolved readiness checks",
+      "example": "A new agent completes practice but hasn’t passed the identity policy review. Keep live access pending and schedule a checkpoint with the owner.",
+      "faq": [
+        {
+          "question": "Is the ramp length fixed?",
+          "answer": "The checklist can use a 30-day planning horizon, with actual timing subject to readiness, access and reviewer approval."
+        },
+        {
+          "question": "What should we provide to scope the work?",
+          "answer": "Bring a recent example and the role standards and approved onboarding materials. These help us review the required access, the workflow and who approves exceptions before work starts."
+        }
+      ],
+      "cta": "Discuss chat agent onboarding coordination",
+      "closeTitle": "Chat Agent Onboarding Coordination",
+      "closeBody": "Bring a current request, the role standards and approved onboarding materials, and the name of the person who can approve exceptions.",
+      "related": {
+        "href": "/services/qa-review-support",
+        "label": "Related: Qa review support"
+      }
+    },
+    {
+      "slug": "chat-support-appointment-scheduling",
+      "title": "Chat Appointment Scheduling",
+      "category": "Service coverage",
+      "image": "/approved-service-photos/chat-support-appointment-scheduling.webp",
+      "alt": "Support specialist coordinating a request at her desk",
+      "summary": "Schedule authorized appointments through chat and keep confirmations and exceptions connected to the original case.",
+      "problem": "An appointment is not ready if eligibility, location, or preparation details are unclear. Confirm each requirement before telling the customer it is booked.",
+      "scope": [
+        "Booking, Rescheduling and Cancellation Handled in Live Chat",
+        "Confirmation, Reminder and Handoff Workflows Tied to Your Calendar Rules",
+        "Quality Review and Accountability for Every Scheduled Conversation"
+      ],
+      "inputs": [
+        "Scheduling and eligibility rules",
+        "Calendar access and coverage",
+        "Escalation and cancellation instructions"
+      ],
+      "outputs": [
+        "Appointment request and confirmation record",
+        "Pending and cancellation queue",
+        "Handoff to the responsible scheduling owner"
+      ],
+      "workflow": [
+        {
+          "title": "Confirm inputs",
+          "body": "Confirm appointment type and the permitted verification steps"
+        },
+        {
+          "title": "Run the approved work",
+          "body": "Offer available slots and record approved details"
+        },
+        {
+          "title": "Hand off for review",
+          "body": "Route eligibility or time-sensitive issues and send confirmed follow-up"
+        }
+      ],
+      "boundary": "The service owner determines eligibility and approves changes outside delegated rules.",
+      "handoff": "Route eligibility or time-sensitive issues and send confirmed follow-up",
+      "example": "A customer asks for a slot but needs an appointment type not listed. Preserve their request and route it instead of booking an incorrect service.",
+      "faq": [
+        {
+          "question": "Can agents reschedule appointments?",
+          "answer": "Yes for covered service types and approved slots. Policy exceptions go to the scheduling owner."
+        },
+        {
+          "question": "What should we provide to scope the work?",
+          "answer": "Bring a recent example and the scheduling and eligibility rules. These help us review the required access, the workflow and who approves exceptions before work starts."
+        }
+      ],
+      "cta": "Discuss chat appointment scheduling",
+      "closeTitle": "Chat Appointment Scheduling",
+      "closeBody": "Bring a current request, the scheduling and eligibility rules, and the name of the person who can approve exceptions.",
+      "related": {
+        "href": "/services/live-chat-support",
+        "label": "Related: Live chat support"
+      }
+    },
+    {
+      "slug": "chat-support-script-development",
+      "title": "Chat Scripts and Agent Playbooks",
+      "category": "Agent enablement and oversight",
+      "image": "/approved-service-photos/chat-support-script-development.webp",
+      "alt": "Support specialist preparing guidance notes at a computer",
+      "summary": "Prepare draft responses and decision paths from approved policy, and organize review and version updates.",
+      "problem": "A saved response can become wrong after a return rule or account verification step changes. Link approved wording to its current policy source.",
+      "scope": [
+        "Scenario-based scripts for common ticket types",
+        "Macro and canned-response libraries",
+        "Script testing, agent feedback and revision cycles"
+      ],
+      "inputs": [
+        "Current service and brand policy",
+        "Sample cases and authorized sources",
+        "Training and policy approvers"
+      ],
+      "outputs": [
+        "Response templates and decision examples",
+        "Policy source and version map",
+        "Review and rollout checklist"
+      ],
+      "workflow": [
+        {
+          "title": "Confirm inputs",
+          "body": "Agree which cases require a template and which require escalation"
+        },
+        {
+          "title": "Run the approved work",
+          "body": "Draft language with placeholders and verify it against current policy"
+        },
+        {
+          "title": "Hand off for review",
+          "body": "Test sample cases with supervisors before publishing to agents"
+        }
+      ],
+      "boundary": "The client approves all messaging, policy interpretations and release of templates.",
+      "handoff": "Test sample cases with supervisors before publishing to agents",
+      "example": "A script assumes everyone is eligible for free return shipping. Ask the policy owner to confirm the exceptions and create a separate escalation path before launch.",
+      "faq": [
+        {
+          "question": "Can we revise scripts already in use?",
+          "answer": "Yes. Preserve versions and ask the designated owner to approve replacement wording and effective dates."
+        },
+        {
+          "question": "What should we provide to scope the work?",
+          "answer": "Bring a recent example and the current service and brand policy. These help us review the required access, the workflow and who approves exceptions before work starts."
+        }
+      ],
+      "cta": "Discuss chat scripts and agent playbooks",
+      "closeTitle": "Chat Scripts and Agent Playbooks",
+      "closeBody": "Bring a current request, the current service and brand policy, and the name of the person who can approve exceptions.",
+      "related": {
+        "href": "/services/qa-review-support",
+        "label": "Related: Qa review support"
+      }
+    },
+    {
+      "slug": "chat-support-outbound-messaging",
+      "title": "Outbound Chat Messaging Support",
+      "category": "Service coverage",
+      "image": "/approved-service-photos/chat-support-outbound-messaging.webp",
+      "alt": "Live chat professional reviewing a message at a desk",
+      "summary": "Coordinate approved proactive chat messaging and track responses, exclusions and follow-up.",
+      "problem": "A customer who opts out in one channel can still appear eligible for another unless the support team follows a shared contact rule.",
+      "scope": [
+        "Outbound Messaging Scope and Use Cases",
+        "Agent Staffing, Script Governance and Tone Standards",
+        "Quality Review, Reporting and Escalation Handling"
+      ],
+      "inputs": [
+        "Permitted channels and audience criteria",
+        "Approved templates and suppression list",
+        "Named campaign and customer owners"
+      ],
+      "outputs": [
+        "Approved audience and message record",
+        "Delivery and response log",
+        "Opt-out and suggested follow-up queue"
+      ],
+      "workflow": [
+        {
+          "title": "Confirm inputs",
+          "body": "Verify eligibility and messaging permissions before staging"
+        },
+        {
+          "title": "Run the approved work",
+          "body": "Send only the approved wording and retain outcomes"
+        },
+        {
+          "title": "Hand off for review",
+          "body": "Record opt-outs and send escalated replies to a named reviewer"
+        }
+      ],
+      "boundary": "The client owns outreach permission, audience policy and commercial commitments.",
+      "handoff": "Record opt-outs and send escalated replies to a named reviewer",
+      "example": "A customer asks to stop a reminder. Document the opt-out and use approved tools to prevent additional messages under the campaign.",
+      "faq": [
+        {
+          "question": "Can the team reach out to any customer record?",
+          "answer": "No. The scope defines channels, permissions and exclusions before any outreach."
+        },
+        {
+          "question": "What should we provide to scope the work?",
+          "answer": "Bring a recent example and the permitted channels and audience criteria. These help us review the required access, the workflow and who approves exceptions before work starts."
+        }
+      ],
+      "cta": "Discuss outbound chat messaging support",
+      "closeTitle": "Outbound Chat Messaging Support",
+      "closeBody": "Bring a current request, the permitted channels and audience criteria, and the name of the person who can approve exceptions.",
+      "related": {
+        "href": "/services/live-chat-support",
+        "label": "Related: Live chat support"
+      }
+    },
+    {
+      "slug": "customer-support-game",
+      "title": "Gaming and Entertainment Chat Staffing",
+      "category": "Service coverage",
+      "image": "/approved-service-photos/customer-support-game.webp",
+      "alt": "Remote specialist supporting customers from a home-office workstation",
+      "summary": "Provide scoped chat coverage for gaming and entertainment queues, with a route for account or safety concerns.",
+      "problem": "A gameplay question, purchase issue and conduct report can arrive through one channel. Sort these quickly without promising outcomes reserved for policy teams.",
+      "scope": [
+        "Live Chat Support for Player Inquiries",
+        "Customer Escalation Support for Account and Billing Disputes",
+        "Quality Assurance Review Support for Chat Transcripts"
+      ],
+      "inputs": [
+        "Game or service knowledge base",
+        "Trained coverage and moderation rules",
+        "Account and trust contacts"
+      ],
+      "outputs": [
+        "Queue coverage plan",
+        "Issue categories and case record",
+        "Escalation log for account or policy cases"
+      ],
+      "workflow": [
+        {
+          "title": "Confirm inputs",
+          "body": "Define support lanes and client-approved responses"
+        },
+        {
+          "title": "Run the approved work",
+          "body": "Use verified troubleshooting and capture the relevant platform context"
+        },
+        {
+          "title": "Hand off for review",
+          "body": "Route account security, conduct and payment issues to the assigned authorities"
+        }
+      ],
+      "boundary": "Platform owners decide enforcement, monetization and account recovery.",
+      "handoff": "Route account security, conduct and payment issues to the assigned authorities",
+      "example": "A player reports another player while asking about a purchase. Log and route the conduct report separately from the billing issue to the approved owners.",
+      "faq": [
+        {
+          "question": "Can support handle moderation decisions?",
+          "answer": "The role can capture and route reports. Authorized trust and safety teams make enforcement decisions."
+        },
+        {
+          "question": "What should we provide to scope the work?",
+          "answer": "Bring a recent example and the game or service knowledge base. These help us review the required access, the workflow and who approves exceptions before work starts."
+        }
+      ],
+      "cta": "Discuss gaming and entertainment chat staffing",
+      "closeTitle": "Gaming and Entertainment Chat Staffing",
+      "closeBody": "Bring a current request, the game or service knowledge base, and the name of the person who can approve exceptions.",
+      "related": {
+        "href": "/services/live-chat-support",
+        "label": "Related: Live chat support"
+      }
+    }
+  ]
+}

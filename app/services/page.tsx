@@ -1,3 +1,4 @@
+import { ApprovedServiceDirectory } from "./approved-additions";
 
 import { ServiceCatalog } from '@/components/ServiceCatalog';
 import type { Metadata } from 'next';
@@ -51,6 +52,7 @@ export default function ServicesPage() {
       <h3>Customers have to explain the same problem twice.</h3><p>Multichannel support carries the conversation from chat to email or social. For an unresolved refund or account issue, escalation support collects the history for the person who can decide.</p>
       <h3>Customers get different answers from different agents.</h3><p>Knowledge-base support updates the instructions agents use. Quality review checks a sample of replies against those instructions and identifies where coaching would help.</p></div>
     </section>
-    <section className="closing"><p className="eyebrow">Shape a controlled first workflow</p><h2>Bring one queue and leave with a clearer role brief.</h2><p>We will discuss inputs, permissions, output standards, review ownership, and the exceptions that must remain with your team.</p><Link className="button primary" href="/contact-us">Book a free consultation</Link></section>
+    <ApprovedServiceDirectory />
+  <section className="closing"><p className="eyebrow">Shape a controlled first workflow</p><h2>Bring one queue and leave with a clearer role brief.</h2><p>We will discuss inputs, permissions, output standards, review ownership, and the exceptions that must remain with your team.</p><Link className="button primary" href="/contact-us">Book a free consultation</Link></section>
   </main>;
 }

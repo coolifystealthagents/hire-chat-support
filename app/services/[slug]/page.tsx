@@ -1,3 +1,4 @@
+import { additionalServices, ApprovedServicePage, approvedServiceMetadata } from "../approved-additions";
 import "./service-editorial-layout.css";
 import serviceReviews from "../service-reviews.json";
 import { serviceOperatingGuide } from "../service-operating-guide";
@@ -20,11 +21,17 @@ const serviceWorkflowIcons = {
 } as const;
 type ServiceWorkflowSlug = keyof typeof serviceWorkflowIcons;
 
-export function generateStaticParams() { return site.services.map(({ slug }) => ({ slug })); }
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> { const { slug } = await params; const service = serviceBySlug(slug); return service ? { title: service.name, description: service.short, alternates: { canonical: `/services/${service.slug}` } } : {}; }
+export function generateStaticParams() { return [...site.services.map(({ slug }) => ({ slug })), ...additionalServices.map((service) => ({ slug: service.slug }))]; }
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> { const { slug } = await params;
+  const approved = additionalServices.find((service) => service.slug === slug);
+  if (approved) return approvedServiceMetadata(approved);
+   const service = serviceBySlug(slug); return service ? { title: service.name, description: service.short, alternates: { canonical: `/services/${service.slug}` } } : {}; }
 
 export default async function ServicePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
+  const approved = additionalServices.find((service) => service.slug === slug);
+  if (approved) return <ApprovedServicePage service={approved} />;
+
   const guide = serviceOperatingGuide[slug];
   const review = serviceReviews[slug as keyof typeof serviceReviews];
 
