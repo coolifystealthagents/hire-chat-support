@@ -19,9 +19,9 @@ test('both service families share a single centered hero and chapter layout', ()
   assert.match(shared, /<header className="service-page-hero".*?>[\s\S]*?<div className="service-page-hero-copy">[\s\S]*?<\/div>\s*<figure className="service-page-hero-photo">/);
   assert.match(css, /--service-width: min\(90%, var\(--content-max\)\)/);
   assert.match(css, /:is\(\.service-page-hero, \.service-layout-jumps, \.service-manual\)\s*\{[^}]*width: var\(--service-width\)/);
-  assert.match(css, /grid-template-columns: minmax\(0, 1\.08fr\) minmax\(0, 1fr\)/);
-  assert.match(css, /@media \(max-width: 850px\)[\s\S]*?service-page-hero[\s\S]*?grid-template-columns: minmax\(0, 1fr\)/);
-  assert.match(css, /service-page-hero-photo\s*\{[^}]*width: 100%[^}]*aspect-ratio: 4 \/ 3/);
+  assert.match(css, /grid-template-columns: minmax\(0, 1fr\) minmax\(0, min\(35%, 420px\)\)/);
+  assert.match(css, /@media \(max-width: 700px\)[\s\S]*?service-page-hero[\s\S]*?grid-template-columns: minmax\(0, 1fr\)/);
+  assert.match(css, /service-page-hero-photo\s*\{[^}]*width: 100%[^}]*aspect-ratio: 3 \/ 2/);
   assert.match(css, /service-page-hero-photo img\s*\{[^}]*object-fit: cover/);
   assert.match(shared, /href="\/contact-us"/);
   assert.match(shared, /href=\{scopeHref\}/);

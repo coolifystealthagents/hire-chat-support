@@ -73,10 +73,10 @@ body[data-edition] main[data-service-editorial-page] > :is(.service-page-hero, .
 /* The hero is a single grid with two direct children. */
 body[data-edition] main[data-service-editorial-page] > header.service-page-hero {
   display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
-  gap: clamp(24px, 3vw, 48px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, min(35%, 420px));
+  gap: clamp(24px, 3vw, 40px);
   align-items: center;
-  padding-block: clamp(32px, 4vw, 58px) clamp(24px, 3vw, 36px);
+  padding-block: clamp(26px, 3vw, 42px) clamp(20px, 2.4vw, 32px);
   min-height: 0;
 }
 
@@ -149,7 +149,7 @@ body[data-edition] main[data-service-editorial-page] .service-hero-description {
   width: 100%;
   min-width: 0;
   margin: 0;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 3 / 2;
   overflow: hidden;
   border-radius: var(--corner, 20px);
   background: var(--wash);
@@ -470,20 +470,23 @@ body[data-edition] main[data-service-editorial-page] :is(.service-final, .approv
 [data-service-editorial-page] nav[aria-label="Related services"] a { color: var(--brand); }
 
 @media (max-width: 850px) {
-  body[data-edition] main[data-service-editorial-page] > header.service-page-hero {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 20px;
-    padding-block: 26px;
-  }
-  body[data-edition] main[data-service-editorial-page] .service-page-hero h1 { font-size: clamp(2.1rem, 5.8vw, 3.1rem); }
-  [data-service-editorial-page] .service-page-hero-photo { aspect-ratio: 16 / 10; }
+  body[data-edition] main[data-service-editorial-page] .service-page-hero h1 { font-size: clamp(2.1rem, 4.6vw, 3.1rem); }
   [data-service-editorial-page] .approved-service-steps { grid-template-columns: minmax(0, 1fr); }
   [data-service-editorial-page] .field-example dl { grid-template-columns: 1fr; gap: 14px; }
 }
 
+@media (max-width: 700px) {
+  body[data-edition] main[data-service-editorial-page] > header.service-page-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    padding-block: 24px;
+  }
+  [data-service-editorial-page] .service-page-hero-photo { aspect-ratio: 16 / 10; max-width: 420px; }
+}
+
 @media (max-width: 600px) {
   body[data-edition] main[data-service-editorial-page] { --service-gap: 30px; }
-  [data-service-editorial-page] .service-page-hero-photo { aspect-ratio: 4 / 3; }
+  [data-service-editorial-page] .service-page-hero-photo { aspect-ratio: 16 / 9; }
   [data-service-editorial-page]:not(.approved-service-page) .service-output-ledger ul { grid-template-columns: minmax(0, 1fr); }
   [data-service-editorial-page] .service-hero-actions { gap: 8px; }
   [data-service-editorial-page] .service-layout-jumps a { flex-basis: calc(50% - .5rem); }

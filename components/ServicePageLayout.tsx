@@ -30,7 +30,7 @@ export function ServiceHero({
         </div>
       </div>
       <figure className="service-page-hero-photo">
-        <Image src={image} alt={alt} fill priority style={{ objectPosition: imagePosition }} sizes="(max-width: 850px) 90vw, (max-width: 1377px) 42vw, 575px" />
+        <Image src={image} alt={alt} fill priority style={{ objectPosition: imagePosition }} sizes="(max-width: 466px) 90vw, (max-width: 700px) 420px, (max-width: 1333px) 31.5vw, 420px" />
       </figure>
     </header>
   );

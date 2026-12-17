@@ -216,8 +216,8 @@ test('homepage hero and service detail layouts follow the scoped review contract
   assert.match(services, /<ServiceHero /);
   assert.match(approvedServices, /<ServiceHero /);
   assert.match(serviceHero, /className="service-page-hero-copy"/);
-  assert.match(serviceCss, /grid-template-columns: minmax\(0, 1\.08fr\) minmax\(0, 1fr\)/);
-  assert.match(serviceCss, /@media \(max-width: 850px\)[\s\S]*?service-page-hero[\s\S]*?grid-template-columns: minmax\(0, 1fr\)/);
+  assert.match(serviceCss, /grid-template-columns: minmax\(0, 1fr\) minmax\(0, min\(35%, 420px\)\)/);
+  assert.match(serviceCss, /@media \(max-width: 700px\)[\s\S]*?service-page-hero[\s\S]*?grid-template-columns: minmax\(0, 1fr\)/);
 });
 
 test('homepage closing CTA pairs preserved conversion copy with responsive approved photography', () => {
