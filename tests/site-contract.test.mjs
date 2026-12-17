@@ -17,6 +17,8 @@ const serviceHero = read('components/ServicePageLayout.tsx');
 const approvedServices = read('app/services/approved-additions.tsx');
 const serviceCss = read('app/services/[slug]/service-editorial-layout.css');
 const home = read('components/Marketing.tsx');
+const editionCss = read('app/edition.css');
+const serviceCatalog = read('components/ServiceCatalog.tsx');
 const servicesIndex = read('app/services/page.tsx');
 const blogIndex = read('app/blog/page.tsx');
 const researchIndex = read('app/research/page.tsx');
@@ -98,12 +100,16 @@ test('review marquee and responsive conversion controls follow the brief', () =>
   assert.match(reviewRail, /staticMode\.matches \|\| pausedRef\.current\) return/);
   assert.match(reviewRail, /stage\.scrollLeft = offset/);
   assert.match(reviewRail, /track\.appendChild\(first\)/);
-  assert.match(reviewRail, /max-width: 600px.*prefers-reduced-motion: reduce/);
+  assert.match(reviewRail, /window\.matchMedia\('\(max-width: 600px\), \(prefers-reduced-motion: reduce\)'\)/);
+  assert.match(contactCss, /@media\(max-width:600px\)[\s\S]*?\.review-stage\{height:auto;overflow-x:auto;scroll-snap-type:x mandatory\}/);
+  assert.match(contactCss, /\.review-card\{flex-basis:min\(20rem,80vw\);scroll-snap-align:start\}/);
+  assert.match(contactCss, /@media\(prefers-reduced-motion:reduce\) and \(max-width:600px\)\{\.review-track\{grid-template-columns:1fr\}/);
+  assert.match(reviewRail, /onFocus=\{\(\) => \{ pausedRef\.current = true; \}\}/);
   assert.doesNotMatch(reviewRail, /cloneNode|Pause reviews|Play reviews|aria-pressed/);
   assert.doesNotMatch(contactCss, /@keyframes review-flow|translateY|nth-child\(n\+6\)/);
   assert.match(contactCss, /prefers-reduced-motion:reduce[\s\S]*?transform:none!important/);
   assert.match(contactCss, /\.contact-fold>\*\{min-width:0\}/);
-  assert.match(globals, /\.service-row-image\{position:relative;aspect-ratio:auto;min-height:300px/);
+  assert.match(editionCss, /\.studio-entry img\s*\{[^}]*width:100%;[^}]*object-fit:cover/);
   assert.match(contact, /href="#consultation-form"/);
   assert.match(globals, /@media\(max-width:900px\).*?menu-toggle\{display:inline-flex.*?\.site-header \.primary-nav\{display:none/s);
 });
@@ -162,16 +168,18 @@ test('contact page parent evidence uses the approved StealthAgents team photogra
   assert.match(contactCss, /\.team-photo img\{object-position:center\}/);
 });
 
-test('homepage hero removes only the three photograph badges', () => {
-  assert.match(home, /<section className="hero ceramic-hero">/);
-  assert.match(home, /<figure className="context-studio motion-image"><Image src=\{site\.heroImage\} alt=\{site\.heroAlt\} fill priority sizes="\(max-width: 700px\) 90vw, \(max-width: 1050px\) 92vw, 48vw" \/><\/figure>/);
-  assert.match(home, /<CTA id="cta-home-hero-bookcall">Book a free consultation<\/CTA>/);
-  assert.match(home, /Explore support roles/);
-  assert.doesNotMatch(home, /className="context-thread"/);
-  assert.doesNotMatch(home, /Customer context|Approved answer|Right owner/);
-  assert.doesNotMatch(globals, /\.context-thread(?:\s|\{|\.)/);
-  assert.match(globals, /\.context-studio img\{object-position:58% center\}/);
-  assert.match(globals, /@media\(max-width:700px\)[\s\S]*?\.context-studio img\{object-position:57% center\}/);
+test('homepage editorial hero retains the approved photograph, CTA and responsive layout without photo badges', () => {
+  const hero = home.match(/<section className="art-hero">[\s\S]*?<\/section>/)?.[0];
+  assert.ok(hero, 'homepage editorial hero is missing');
+  assert.match(hero, /<figure className="art-photo">/);
+  assert.match(hero, /<Image src="\/brand-studio\/cover\.webp" alt="A customer support specialist listening at her desk" width=\{1344\} height=\{768\} priority sizes="\(max-width: 760px\) 100vw, 55vw"/);
+  assert.ok(existsSync(new URL('public/brand-studio/cover.webp', root)));
+  assert.match(hero, /<CTA id="cta-home-hero-bookcall">Book a free consultation<\/CTA>/);
+  assert.match(hero, /href="\/services">Explore support roles/);
+  assert.doesNotMatch(hero, /context-thread|<figcaption>|Customer context|Approved answer|Right owner/);
+  assert.match(editionCss, /hirechatsupport"\] main\[data-work-design\] \.art-hero\{grid-template-columns:minmax\(0,\.9fr\) minmax\(0,1fr\)/);
+  assert.match(editionCss, /@media\(max-width:760px\)\{[^}]*\.art-hero\{grid-template-columns:1fr\}/);
+  assert.match(editionCss, /\.art-photo > img\s*\{[^}]*object-fit:cover/);
 });
 
 test('homepage removes the separate message strip and prepares the context-first intro for dedicated responsive media', () => {
@@ -356,8 +364,17 @@ test('footer exposes grouped navigation and a readable mobile flow', () => {
 
 test('buyer journey pages expose distinct decision support and verified conversion guidance', () => {
   for (const requirement of ['Who this works for', 'Common chat workflows', 'Onboarding and escalation', 'Buyer decision support']) assert.match(home, new RegExp(requirement));
-  assert.match(home, /chat-support-home-photo|site\.heroImage/);
-  for (const requirement of ['What it covers', 'When you need it', 'See scope, workflow, and controls']) assert.match(servicesIndex, new RegExp(requirement));
+  assert.match(home, /src="\/brand-studio\/cover\.webp"/);
+  assert.match(servicesIndex, /<ServiceCatalog directory notes=\{/);
+  assert.match(servicesIndex, /s\.problem, \.\.\.s\.tasks\.slice\(0, 3\)/);
+  assert.match(servicesIndex, /Where do customers get stuck\?/);
+  assert.match(servicesIndex, /<ApprovedServiceDirectory \/>/);
+  assert.match(serviceCatalog, /Find support for the next conversation/);
+  assert.match(serviceCatalog, /href=\{`\/services\/\$\{service\.slug\}\x60\}/);
+  assert.match(serviceCatalog, /<h3>\{service\.name\}<\/h3><p>\{service\.short\}<\/p>/);
+  assert.match(serviceCatalog, /Example assignment/);
+  assert.match(serviceCatalog, /\{note && <p>\{note\}<\/p>\}/);
+  assert.match(serviceCatalog, /View role/);
   assert.match(contact, /When you submit, your request is sent for review/);
   assert.match(contact, /Validation messages stay beside the form/);
   assert.match(contact, /thank you page, where the existing scheduling flow is available/);
