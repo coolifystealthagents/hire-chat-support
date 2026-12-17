@@ -3,8 +3,10 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import data from "./approved-additions.json";
 import "./approved-additions.css";
+import { ServiceHero, ServiceJumpNav } from "@/components/ServicePageLayout";
+import { ClipboardCheckIcon, DocumentTextIcon, UserCheckIcon } from "@/components/Icons";
 
-const design = {"page": "service-detail", "hero": "page-hero service-hero", "heroGrid": "approved-chat-frame", "heroCopy": "service-hero-copy", "eyebrow": "eyebrow", "photo": "page-hero-media service-detail-photo", "jumps": "service-manual approved-jumps", "body": "service-manual", "pair": "service-output-ledger", "workflow": "service-workflow-section", "close": "service-final", "directory": "service-manual", "cta": "button primary", "back": "text-link", "closeCta": "button primary"};
+const design = { eyebrow: "eyebrow", body: "service-manual", pair: "service-output-ledger", close: "service-final", directory: "service-manual", back: "text-link", closeCta: "button primary" };
 const origin = "https://hirechatsupport.com";
 
 export const additionalServices = data.services;
@@ -21,43 +23,38 @@ export function approvedServiceMetadata(service: ApprovedService): Metadata {
 }
 
 export function ApprovedServicePage({ service }: { service: ApprovedService }) {
-  return <main className={`${design.page} approved-service-page`} data-approved-service="">
-    <section className={design.hero} aria-labelledby="approved-service-heading">
-      <div className={design.heroGrid}>
-        <div className={design.heroCopy}>
-          <Link className={design.back} href="/services">All services</Link>
-          <p className={design.eyebrow}>{service.category}</p>
-          <h1 id="approved-service-heading">{service.title}</h1>
-          <p>{service.summary}</p>
-          <Link className={design.cta} href="/contact-us">{service.cta}</Link>
-        </div>
-        <figure className={`${design.photo} approved-service-photo`}>
-          <Image src={service.image} alt={service.alt} fill sizes="(max-width: 760px) 95vw, 52vw" priority />
-        </figure>
-      </div>
-    </section>
-    <nav className={design.jumps} aria-label="On this service page">
-      <a href="#service-scope">Scope</a>
-      <a href="#service-workflow">Workflow</a>
-      <a href="#service-deliverables">Deliverables</a>
-      <a href="#service-example">Work example</a>
-      <a href="#service-questions">Questions</a>
-    </nav>
+  const workflowIcons = [ClipboardCheckIcon, DocumentTextIcon, UserCheckIcon];
+  return <main className="service-detail approved-service-page" data-approved-service="" data-service-editorial-page="">
+    <ServiceHero title={service.title} description={service.summary} category={service.category}
+      image={service.image} alt={service.alt} cta={service.cta} scopeHref="#service-scope" />
+    <ServiceJumpNav links={[
+      { href: "#service-scope", label: "Scope" },
+      { href: "#service-workflow", label: "Workflow" },
+      { href: "#service-deliverables", label: "Deliverables" },
+      { href: "#service-example", label: "Work example" },
+      { href: "#service-questions", label: "Questions" },
+    ]} />
     <section id="service-scope" className={design.body}>
-      <h2>Scope and starting materials</h2>
-      <p>{service.problem}</p>
+      <div className="service-scope-intro">
+        <h2>Where this support helps</h2>
+        <p>{service.problem}</p>
+      </div>
       <div className={design.pair}>
         <div><h3>What we handle</h3><ul>{service.scope.map(s => <li key={s}>{s}</li>)}</ul></div>
         <div><h3>What you provide</h3><ul>{service.inputs.map(s => <li key={s}>{s}</li>)}</ul></div>
       </div>
     </section>
-    <section id="service-workflow" className={design.workflow}>
-      <div className={design.body}>
+    <section id="service-workflow" className={design.body}>
         <h2>How the work runs</h2>
         <ol className="approved-service-steps">
-          {service.workflow.map(s => <li key={s.title}><h3>{s.title}</h3><p>{s.body}</p></li>)}
+          {service.workflow.map((step, index) => {
+            const WorkflowIcon = workflowIcons[index] ?? ClipboardCheckIcon;
+            return <li key={step.title}>
+              <span className="service-workflow-icon" aria-hidden="true"><WorkflowIcon /></span>
+              <div><h3>{step.title}</h3><p>{step.body}</p></div>
+            </li>;
+          })}
         </ol>
-      </div>
     </section>
     <section id="service-deliverables" className={design.body}>
       <div className={design.pair}>
@@ -74,12 +71,10 @@ export function ApprovedServicePage({ service }: { service: ApprovedService }) {
       <h2>Questions before you start</h2>
       {service.faq.map(({ question, answer }) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}
     </section>
-    <section className={`${design.close} approved-service-close`}>
-      <div className={design.body}>
+    <section className={`${design.body} ${design.close} approved-service-close`}>
         <h2>Review your {service.closeTitle.toLowerCase()} scope</h2>
         <p>{service.closeBody}</p>
         <Link className={design.closeCta} href="/contact-us">{service.cta}</Link>
-      </div>
     </section>
     <nav className={design.body} aria-label="Related services">
       <Link className={design.back} href={service.related.href}>{service.related.label}</Link>

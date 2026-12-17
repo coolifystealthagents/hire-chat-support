@@ -24,9 +24,9 @@
       "summary": "Run approved storefront chat with order context, policy guidance and follow-up for unresolved cases.",
       "problem": "A conversation can start as a product question and become an order exception. Preserve the original request and what the agent is allowed to promise.",
       "scope": [
-        "Ecommerce use cases handled",
-        "Peak and seasonal volume staffing",
-        "Response-time and CSAT improvement results"
+        "Answer product, order and delivery questions using the approved storefront policies",
+        "Plan queue coverage around agreed seasonal demand and staffed hours",
+        "Record response times, customer feedback and unresolved cases for review"
       ],
       "inputs": [
         "Product and order lookup permissions",

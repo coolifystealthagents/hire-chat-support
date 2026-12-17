@@ -13,6 +13,9 @@ const contactCss = read('app/contact-us/contact.css');
 const reviewRail = read('components/ReviewRail.tsx');
 const globals = read('app/globals.css');
 const services = read('app/services/[slug]/page.tsx');
+const serviceHero = read('components/ServicePageLayout.tsx');
+const approvedServices = read('app/services/approved-additions.tsx');
+const serviceCss = read('app/services/[slug]/service-editorial-layout.css');
 const home = read('components/Marketing.tsx');
 const servicesIndex = read('app/services/page.tsx');
 const blogIndex = read('app/blog/page.tsx');
@@ -113,7 +116,8 @@ test('role visuals and research presentation do not mislabel evidence', () => {
     assert.match(serviceIndex, new RegExp(`/editorial/services-index/${slug}\\.webp`));
   }
   assert.doesNotMatch(serviceIndex, /ServiceVisual/);
-  assert.match(services, /src=\{service\.image\}/);
+  assert.match(services, /image=\{service\.image\}/);
+  assert.match(serviceHero, /src=\{image\}/);
   assert.match(services, /alt=\{service\.imageAlt\}/);
   assert.match(about, /src=\{site\.heroImage\}/);
   assert.match(research, /No original results are claimed/);
@@ -201,10 +205,11 @@ test('homepage hero and service detail layouts follow the scoped review contract
   assert.match(site, /Customer support professional wearing a headset while working at a laptop/);
   assert.doesNotMatch(home, /Illustrative chat support workflow scene|<figcaption>/);
   assert.doesNotMatch(services, /service-summary|Role at a glance|Review the inputs/);
-  assert.match(services, /className="service-hero-copy"/);
-  assert.match(globals, /\.service-hero\{grid-template-columns:minmax\(0,1\.02fr\) minmax\(380px,\.98fr\)/);
-  assert.match(globals, /@media\(max-width:1100px\)\{\.service-hero\{grid-template-columns:1fr/);
-  assert.match(globals, /@media\(max-width:700px\).*?\.service-hero-copy h1\{max-width:none/s);
+  assert.match(services, /<ServiceHero /);
+  assert.match(approvedServices, /<ServiceHero /);
+  assert.match(serviceHero, /className="service-page-hero-copy"/);
+  assert.match(serviceCss, /grid-template-columns: minmax\(0, 1\.08fr\) minmax\(0, 1fr\)/);
+  assert.match(serviceCss, /@media \(max-width: 850px\)[\s\S]*?service-page-hero[\s\S]*?grid-template-columns: minmax\(0, 1fr\)/);
 });
 
 test('homepage closing CTA pairs preserved conversion copy with responsive approved photography', () => {
@@ -262,7 +267,7 @@ test('Context Thread and service pages use distinct route-appropriate hero media
   assert.match(globals, /\.service-hero--escalation \.service-detail-photo img\{object-fit:cover;object-position:center\}/);
 });
 
-test('Escalation coordination alone uses the verified photo in a breadcrumb led responsive split hero', () => {
+test('Escalation coordination preserves the verified photo and service links in the shared hero', () => {
   const hero = new URL('public/editorial/services-detail/customer-escalation.webp', root);
   const indexThumbnail = new URL('public/editorial/services-index/customer-escalation.webp', root);
   assert.ok(existsSync(hero));
@@ -270,25 +275,12 @@ test('Escalation coordination alone uses the verified photo in a breadcrumb led 
   assert.match(site, /slug: 'customer-escalation', name: 'Escalation coordination', short: 'Keep high context issues visible until the accountable owner resolves them\.'/);
   assert.match(site, /imageAlt: 'Two colleagues coordinating a handoff over a shared tablet'/);
   assert.match(servicesIndex, /'customer-escalation':[\s\S]*?src: '\/editorial\/services-index\/customer-escalation\.webp'/);
-  assert.match(services, /service\.slug === 'customer-escalation'/);
-  assert.match(services, /className=\{`service-detail\$\{isEscalationCoordination \? ' service-detail--escalation' : ''\}`\}/);
-  assert.match(services, /isEscalationCoordination && <nav className="service-breadcrumb" aria-label="Breadcrumb">/);
-  assert.match(services, /<Link href="\/services">Services<\/Link><span aria-hidden="true">\/</);
-  assert.match(services, /<span aria-current="page">\{service\.name\}<\/span>/);
-  assert.match(services, /className=\{`page-hero service-hero\$\{isEscalationCoordination \? ' service-hero--escalation' : ''\}`\}/);
-  assert.match(services, /style=\{\{ objectPosition: service\.imagePosition \}\}/);
-  assert.match(services, /sizes=\{isEscalationCoordination \? '\(max-width: 700px\) 90vw, \(max-width: 1100px\) 95vw, 48vw' : '\(max-width: 1100px\) 90vw, 43vw'\}/);
+  assert.match(services, /<ServiceHero[^>]+imagePosition=\{service\.imagePosition\}/s);
+  assert.match(serviceHero, /style=\{\{ objectPosition: imagePosition \}\}/);
+  assert.match(serviceHero, /href="\/services"/);
+  assert.match(serviceHero, /href="\/contact-us"/);
   assert.match(services, /Discuss this role in a free call/);
-  assert.match(services, /href="\/contact-us"/);
-  assert.match(globals, /\.service-breadcrumb,\.service-hero--escalation\{width:min\(calc\(100% - 4\.8vw\),var\(--content-max\)\);margin-inline:auto\}/);
-  assert.match(globals, /\.service-hero--escalation\{grid-template-columns:minmax\(0,\.905fr\) minmax\(0,1fr\);gap:clamp\(2rem,4\.8vw,3\.45rem\);align-items:center/);
-  assert.match(globals, /\.service-hero--escalation \.service-hero-copy\{[^}]*align-items:flex-start;[^}]*text-align:left\}/);
-  assert.match(globals, /@media\(max-width:1100px\)\{\.service-hero--escalation\{grid-template-columns:minmax\(0,1fr\)/);
-  assert.match(globals, /@media\(max-width:700px\)\{\.service-breadcrumb,\.service-hero--escalation\{width:100%/);
-  assert.doesNotMatch(services, /service-hero--stacked/);
-  assert.doesNotMatch(globals, /\.service-hero--stacked/);
-  assert.match(globals, /\.service-detail--escalation \.service-manual\{display:block;width:min\(calc\(100% - 10vw\),1120px\)\}/);
-  assert.match(globals, /\.service-detail--escalation \.service-prose\{margin-inline:auto\}/);
+  assert.match(serviceCss, /service-page-hero-photo img[\s\S]*?object-fit: cover/);
 });
 
 test('all service workflows use complete route-matched icon tuples while preserving ordered-list semantics', () => {
