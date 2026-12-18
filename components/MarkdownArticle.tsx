@@ -1,7 +1,9 @@
 import { Fragment, type ReactNode } from 'react';
 
 type Block =
-  | { type: 'h2' | 'h3' | 'p'; text: string }
+  | { type: 'h2'; text: string }
+  | { type: 'h3'; text: string }
+  | { type: 'p'; text: string }
   | { type: 'ul'; items: string[] }
   | { type: 'table'; rows: string[][] };
 
