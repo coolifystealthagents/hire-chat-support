@@ -159,8 +159,8 @@ export function MarkdownArticle({ markdown }: { markdown: string }) {
   const middleAfter = profileTwelve >= 0 ? profileTwelve + 1 : Math.floor(blocks.length / 2);
   return <>
     <CtaBanner {...topCta} />
-    {sections.map((section) => <section id={section.id} key={section.id}>
-      <h2>{section.heading}</h2>
+    {sections.map((section) => <section key={section.id}>
+      <h2 id={section.id}>{section.heading}</h2>
       {section.blocks.map(({ block, index }) => <Fragment key={index}>
         {renderBlock(block, index)}
         {index === middleAfter && <CtaBanner {...middleCta} />}

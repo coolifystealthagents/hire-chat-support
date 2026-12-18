@@ -2,9 +2,9 @@
   "policy": "plain-language-humanizer-2026-12-08",
   "skill_commit": "a32f24407364c74c812b43c15926d638bee1e072",
   "before_path": "publishing/humanizer/best-remote-chat-support-companies.before.md",
-  "before_sha256": "4421b9fb48112d6d8673cfd0f0b4d66198899c0a87afb85ebc426a577b8e17f3",
+  "before_sha256": "07e1e03f2106fca4fd9a8f61f109dfd13e017e78f35048295e6166d8d401e728",
   "audit_path": "publishing/humanizer/best-remote-chat-support-companies.audit.md",
-  "final_sha256": "07e1e03f2106fca4fd9a8f61f109dfd13e017e78f35048295e6166d8d401e728",
+  "final_sha256": "d74ba47d46227ac33f20ac311317ce5d0f7631a3d8b719ff36a0265c7d99106f",
   "passes": [
     "humanize",
     "audit",
