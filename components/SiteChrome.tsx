@@ -26,6 +26,9 @@ export function Header() {
 
   useEffect(() => setOpen(false), [pathname]);
   useEffect(() => {
+    if (!window.location.hash) window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  }, [pathname]);
+  useEffect(() => {
     if (!open) return;
     const panel = panelRef.current;
     const focusable = panel?.querySelectorAll<HTMLElement>('a, button');

@@ -1,7 +1,10 @@
 import type { Metadata } from 'next';
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArticleLayout, cleanText, textId } from '@/components/ArticleLayout';
+import { MarkdownArticle, markdownToc } from '@/components/MarkdownArticle';
 import { blogPosts, blogBySlug } from '@/lib/content';
 
 export function generateStaticParams() { return blogPosts.map(({ slug }) => ({ slug })); }
@@ -11,6 +14,14 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   const { slug } = await params;
   const post = blogBySlug(slug);
   if (!post) notFound();
+  if (post.markdownPath) {
+    const markdown = readFileSync(path.join(process.cwd(), post.markdownPath), 'utf8');
+    const fallbackImage = post.internalService.includes('knowledge') ? '/october-12/chat-knowledge-answer-expiry.webp' : post.internalService.includes('triage') ? '/october-12/service-outage-chat-status-board.webp' : '/october-12/chat-queue-ownership-at-shift-change.webp';
+    const relatedPosts = blogPosts.filter((item) => item.slug !== post.slug).slice(0, 3);
+    return <ArticleLayout kind="Blog" title={post.title} summary={post.description} category={post.category} publishedAt={post.publishedAt} readTime={post.readTime} image={post.image || fallbackImage} toc={markdownToc(markdown)} sourceLabel={post.source.label} related={relatedPosts.map((item) => ({ href: `/blog/${item.slug}`, title: item.title }))} variant="markdown">
+      <MarkdownArticle markdown={markdown} />
+    </ArticleLayout>;
+  }
   const related = blogPosts.filter((item) => item.slug !== post.slug).slice(0, 3);
   const toc = [...post.sections.map((section) => ({ id: textId(section.heading), label: cleanText(section.heading) })), { id: 'common-questions', label: 'Common questions' }, ...post.faq.map((item) => ({ id: textId(item.q), label: cleanText(item.q) })), { id: 'next-step', label: 'Plan the next step' }];
   const fallbackImage = post.internalService.includes('knowledge') ? '/october-12/chat-knowledge-answer-expiry.webp' : post.internalService.includes('triage') ? '/october-12/service-outage-chat-status-board.webp' : '/october-12/chat-queue-ownership-at-shift-change.webp';

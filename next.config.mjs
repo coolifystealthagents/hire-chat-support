@@ -30,6 +30,9 @@ const securityHeaders = [
 
 const nextConfig = {
   output: 'standalone',
+  outputFileTracingIncludes: {
+    '/blog/[slug]': ['./publishing/2026-12-18/best-remote-chat-support-companies.md'],
+  },
   images: { unoptimized: true, formats: ['image/avif', 'image/webp'] },
   async headers() {
     return [{ source: '/(.*)', headers: securityHeaders }];
