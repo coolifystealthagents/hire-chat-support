@@ -1,0 +1,41 @@
+{
+  "policy": "plain-language-humanizer-2026-12-08",
+  "skill_commit": "a32f24407364c74c812b43c15926d638bee1e072",
+  "before_path": "publishing/humanizer/outsourcing-chat-support.before.md",
+  "before_sha256": "346cd97a574f278b9066fe2b91df693ce2a59ae4c92859be947dd3e8cd329a5f",
+  "audit_path": "publishing/humanizer/outsourcing-chat-support.audit.md",
+  "final_sha256": "f8ac5100a463f18f393fc6f5cd317fc244ab44ed004419aa81f31c68c09d0952",
+  "passes": [
+    "humanize",
+    "audit",
+    "final_fix"
+  ],
+  "reviewed_sections": [
+    "outsourcing chat support",
+    "Introduction to chat support outsourcing",
+    "What outsourcing chat support means",
+    "Top outsourcing companies overview",
+    "Top 10 live chat outsourcing companies in 2026",
+    "1. Hugo",
+    "2. Hire Horatio",
+    "3. ShyftOff",
+    "4. Everhelp",
+    "5. DIGI-TEXX",
+    "6. Rapid Phone Center",
+    "7. Experts Helping Businesses",
+    "8. Outsourcey",
+    "9. Olark",
+    "10. ChattyLeads",
+    "Benefits for ecommerce businesses",
+    "Cost and quality considerations",
+    "How to choose the right provider",
+    "Common questions",
+    "Is outsourcing chat support the same as a chatbot?",
+    "How long does it take to start?",
+    "Can a small store outsource only a few chats a day?",
+    "References"
+  ],
+  "unreviewed_sections": [],
+  "plain_language_review": true,
+  "facts_preserved": true
+}

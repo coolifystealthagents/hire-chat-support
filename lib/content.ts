@@ -49,8 +49,10 @@ import { october27BlogPosts } from './october27-blog';
 import { october27ResearchPosts } from './october27-research';
 import { october28BlogPosts, october28ResearchPosts } from './october28-batch';
 import { december18BlogPosts } from './december18-blog';
+import { december19BlogPosts } from './december19-blog';
 
 const allBlogPosts: BlogPost[] = [
+  ...december19BlogPosts,
   ...december18BlogPosts,
   ...november11BlogPosts, ...november10BlogPosts, ...november09BlogPosts, ...november16BlogPosts, ...november17BlogPosts, ...november20BlogPosts, ...november22BlogPosts, ...november21BlogPosts, ...november19BlogPosts, ...november18BlogPosts, ...november23BlogPosts, ...november24BlogPosts, ...november08BlogPosts, ...november07BlogPosts,
   ...november06BlogPosts, ...november05BlogPosts, ...november03BlogPosts, ...november02BlogPosts, ...november01BlogPosts,
