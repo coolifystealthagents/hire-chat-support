@@ -1,0 +1,32 @@
+{
+  "policy": "plain-language-humanizer-2026-12-08",
+  "skill_commit": "a32f24407364c74c812b43c15926d638bee1e072",
+  "before_path": "publishing/humanizer/contact-center-staffing-model.before.md",
+  "before_sha256": "ca5c2b6e6850c11c8df8941509181b53bab141792212de1e3812de4c183aa398",
+  "audit_path": "publishing/humanizer/contact-center-staffing-model.audit.md",
+  "final_sha256": "8116b615b92d27787025336ec3186cb917a25c8c4f858a229ae9aba1cf11e095",
+  "passes": [
+    "humanize",
+    "audit",
+    "final_fix"
+  ],
+  "reviewed_sections": [
+    "contact center staffing model",
+    "Understanding contact center staffing models",
+    "Mathematical approaches to staffing",
+    "Ratio model",
+    "Workload model and staffing math",
+    "Erlang C queue model",
+    "Balancing efficiency and customer experience",
+    "Strategic staffing considerations",
+    "Case examples of staffing models",
+    "Example 1: Ratio model for steady email",
+    "Example 2: Workload model with shrinkage",
+    "Example 3: Erlang C phone queue",
+    "Staffing model comparison metrics",
+    "References"
+  ],
+  "unreviewed_sections": [],
+  "plain_language_review": true,
+  "facts_preserved": true
+}
