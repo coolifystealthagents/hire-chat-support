@@ -134,14 +134,21 @@ const bottomCta: CtaProps = {
   button: 'Book a free consultation'
 };
 
+const tableColumnWidths: Record<number, number[]> = {
+  4: [22, 31, 22, 25],
+  5: [14, 22, 21, 22, 21]
+};
+
 function renderBlock(block: Block, index: number) {
   if (block.type === 'h2') return <h2 key={index} id={markdownId(block.text)}>{block.text}</h2>;
   if (block.type === 'h3') return <h3 key={index} id={markdownId(block.text)}>{block.text}</h3>;
   if (block.type === 'p') return <p key={index}>{inline(block.text)}</p>;
   if (block.type === 'ul') return <ul key={index}>{block.items.map((item, itemIndex) => <li key={itemIndex}>{inline(item)}</li>)}</ul>;
   const [header, ...rows] = block.rows;
+  const widths = tableColumnWidths[header.length] ?? header.map(() => 100 / header.length);
   return <div className="article-table-wrap" key={index}>
     <table className="article-comparison-table">
+      <colgroup>{header.map((_, cellIndex) => <col key={cellIndex} style={{ width: `${widths[cellIndex]}%` }} />)}</colgroup>
       <thead><tr>{header.map((cell, cellIndex) => <th key={cellIndex} scope="col">{inline(cell)}</th>)}</tr></thead>
       <tbody>{rows.map((row, rowIndex) => <tr key={rowIndex}>{row.map((cell, cellIndex) => <td key={cellIndex}>{inline(cell)}</td>)}</tr>)}</tbody>
     </table>
