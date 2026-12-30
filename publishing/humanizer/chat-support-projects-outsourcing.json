@@ -1,0 +1,30 @@
+{
+  "policy": "plain-language-humanizer-2026-12-08",
+  "skill_commit": "a32f24407364c74c812b43c15926d638bee1e072",
+  "before_path": "publishing/humanizer/chat-support-projects-outsourcing.before.md",
+  "before_sha256": "77791eb8309a20e0549c4e9f44dc11d269d5745abd195a12a5094704d3345852",
+  "audit_path": "publishing/humanizer/chat-support-projects-outsourcing.audit.md",
+  "final_sha256": "4a5842e00220d7d88545def2f43abb34d7c112806e591058c8b5c3fcb90501af",
+  "passes": [
+    "humanize",
+    "audit",
+    "final_fix"
+  ],
+  "reviewed_sections": [
+    "chat support projects outsourcing",
+    "Overview of chat support project outsourcing",
+    "Benefits of outsourcing chat projects",
+    "How to implement outsourced chat support",
+    "Managing quality and communication",
+    "Examples of successful outsourcing strategies",
+    "Concrete example: Outsourced live chat support project workflow",
+    "Frequently asked questions",
+    "What is chat support project outsourcing?",
+    "How long does a launch take?",
+    "Who owns quality on an outsourced chat team?",
+    "References"
+  ],
+  "unreviewed_sections": [],
+  "plain_language_review": true,
+  "facts_preserved": true
+}

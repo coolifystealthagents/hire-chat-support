@@ -51,8 +51,10 @@ import { october28BlogPosts, october28ResearchPosts } from './october28-batch';
 import { december18BlogPosts } from './december18-blog';
 import { december19BlogPosts } from './december19-blog';
 import { december29BlogPosts } from './december29-blog';
+import { december30BlogPosts } from './december30-blog';
 
 const allBlogPosts: BlogPost[] = [
+  ...december30BlogPosts,
   ...december29BlogPosts,
   ...december19BlogPosts,
   ...december18BlogPosts,
