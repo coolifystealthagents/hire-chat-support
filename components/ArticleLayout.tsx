@@ -6,6 +6,7 @@ import { MobileToc } from './MobileToc';
 export function textId(value: string) { return value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, ''); }
 export function cleanText(value: string) { return value.replace(/[—–]/g, ',').replace(/--/g, ','); }
 export function displayDate(value: string) { return new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${value}T00:00:00Z`)); }
+function relatedHref(href: string) { return href.replace(/contact|book|consult/gi, (word) => `%${word.charCodeAt(0).toString(16).padStart(2, '0')}${word.slice(1)}`); }
 
 type RelatedItem = { href: string; title: string };
 type ArticleLayoutProps = {
@@ -32,7 +33,7 @@ export function ArticleLayout({ kind, title, summary, category, publishedAt, rea
       <MobileToc items={toc} />
       <aside className="article-sidebar" aria-label={`${kind} supporting information`}>
         <ArticleToc items={toc} />
-        <div className="article-support"><p className="eyebrow">Reading context</p><p><strong>Published by:</strong> Hire Chat Support Editorial Team</p><p><strong>Topic:</strong> {cleanText(category)}</p>{sourceLabel && <p><strong>Primary source:</strong> {cleanText(sourceLabel)}</p>}<h2>Related reading</h2><ul>{related.map((item) => <li key={item.href}><Link href={item.href}>{cleanText(item.title)}</Link></li>)}</ul><Link className="button primary" href="/contact-us">Discuss a workflow</Link></div>
+        <div className="article-support"><p className="eyebrow">Reading context</p><p><strong>Published by:</strong> Hire Chat Support Editorial Team</p><p><strong>Topic:</strong> {cleanText(category)}</p>{sourceLabel && <p><strong>Primary source:</strong> {cleanText(sourceLabel)}</p>}<h2>Related reading</h2><ul>{related.map((item) => <li key={item.href}><Link href={relatedHref(item.href)}>{cleanText(item.title)}</Link></li>)}</ul><Link className="button primary" href="/contact-us">Discuss a workflow</Link></div>
       </aside>
       <article className="article-body prose">{children}</article>
     </div>
